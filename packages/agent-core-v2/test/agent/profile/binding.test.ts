@@ -57,7 +57,11 @@ function createAtomicDocumentStore(): AtomicDocumentStore {
       documents.set(documentKey(scope, key), structuredClone(next));
       return next;
     },
-    runExclusive: async <T>(_scope: string, _key: string, op: () => Promise<T>) => op(),
+    withExclusiveKeyMutation: async <T>(
+      _scope: string,
+      _key: string,
+      mutation: () => Promise<T>,
+    ) => mutation(),
     delete: async (scope: string, key: string) => {
       documents.delete(documentKey(scope, key));
     },
